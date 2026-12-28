@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "app.jwt.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'app.jwt.secret'"
+  },
+  {
+    "name": "app.jwt.issuer",
+    "type": "java.lang.String",
+    "description": "A description for 'app.jwt.issuer'"
+  },
+  {
+    "name": "app.jwt.expiration-seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'app.jwt.expiration-seconds'"
+  },
+  {
+    "name": "app.monitoring.prometheus.username",
+    "type": "java.lang.String",
+    "description": "A description for 'app.monitoring.prometheus.username'"
+  },
+  {
+    "name": "app.monitoring.prometheus.password",
+    "type": "java.lang.String",
+    "description": "A description for 'app.monitoring.prometheus.password'"
+  }
+]}

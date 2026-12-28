@@ -1,0 +1,139 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+#### trash
+.env
+monitoring/prometheus/scrape_password
+monitoring/prometheus/scrape_password
+
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# ==============================
+# Java / Spring Boot
+# ==============================
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Maven
+/target/
+# Keep the Maven Wrapper files versioned (mvnw, mvnw.cmd and .mvn/wrapper/).
+
+# Gradle (caso seja utilizado futuramente)
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ==============================
+# IDEs e editores
+# ==============================
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Eclipse / Spring Tool Suite
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# VS Code: preserva configuracoes compartilhaveis do projeto.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ==============================
+# Sistema operacional
+# ==============================
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Configuracoes locais e segredos
+# ==============================
+.env
+.env.*
+!.env.example
+
+# Chaves e certificados privados
+*.key
+*.p12
+*.pfx
+/secrets/
+
+# ==============================
+# Temporarios
+# ==============================
+/tmp/
+/temp/
+*.swp
+*.swo
+*~

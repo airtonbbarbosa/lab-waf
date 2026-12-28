@@ -1,0 +1,124 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: mini-blog-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mini_blog}
+      POSTGRES_USER: ${POSTGRES_USER:-blog_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - data
+
+  pgadmin:
+    image: dpage/pgadmin4:9.20.0
+    container_name: mini-blog-pgadmin
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5050:80"
+
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: mini-blog-api
+    restart: unless-stopped
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-mini_blog}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-blog_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+
+    expose:
+      - "8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - backend
+      - data
+
+  waf:
+    image: owasp/modsecurity-crs:4.25.3-nginx-202612220412-lts
+    container_name: mini-blog-waf
+    restart: unless-stopped
+
+    environment:
+      BACKEND: "http://api:8080"
+      PORT: "8080"
+      SERVER_NAME: "localhost"
+      
+      MODSEC_RULE_ENGINE: "On"
+
+      MODSEC_AUDIT_ENGINE: "RelevantOnly"
+      MODSEC_AUDIT_LOG: "/dev/stdout"
+      MODSEC_AUDIT_LOG_FORMAT: "Native"
+      
+      MODSEC_AUDIT_LOG_PARTS: "AHZ"
+      
+      ALLOWED_METHODS: "GET HEAD POST OPTIONS PUT DELETE"
+
+      BLOCKING_PARANOIA: "1"
+      DETECTION_PARANOIA: "1"
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      api:
+        condition: service_started
+
+    networks:
+      - edge
+      - backend
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+
+networks:
+  edge:
+    driver: bridge
+
+  backend:
+    driver: bridge
+
+  data:
+    driver: bridge
+    internal: true
+
