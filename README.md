@@ -19,7 +19,7 @@ O código fonte da API está em [Mini-Blog API](https://github.com/airtonbbarbos
 # Configuração do WAF
 O Nginx padrão foi substituído pela imagem [owasp/modsecurity-crs](https://hub.docker.com/r/owasp/modsecurity-crs) que integra Nginx, ModSecurity e OWASP CRS.
 
-Métodos HTTP permitidos: GET, HEAD, POST, PUT e DELETE.
+Métodos HTTP permitidos: GET, POST, PUT e DELETE.
 
 ![Screenshot](src/main/resources/static/modsec.png)
 
@@ -55,8 +55,10 @@ As respostas HTTP 401 e 403 são intencionais, são testes de autenticação e a
  - Detecção de XSS e SQL Injection
  - Comunicação HTTP/HTTPS
  - Auditoria e análise de logs
-
 Links Úteis: 
+
 https://coreruleset.org/docs/1-getting-started/1-3-using-containers/
+
 https://hunting.owasp.org/payloads/xss/
+
 https://portswigger.net/web-security/sql-injection
